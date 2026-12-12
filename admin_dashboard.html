@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tasty Town Admin Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f5f9;
+            color: #222;
+        }
+
+        header {
+            background: #171717;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 span {
+            color: #ff6b00;
+        }
+
+        .logout {
+            background: #ff6b00;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .container > h2 {
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 28px;
+            color: #ff6b00;
+        }
+
+        .section {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #777;
+            padding: 15px 0;
+        }
+
+        .manage-btn {
+            display: inline-block;
+            background: #ff6b00;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .manage-btn:hover {
+            background: #e65c00;
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>🍔 Tasty <span>Town</span></h1>
+
+        <a class="logout" href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="container">
+
+        <h2>Welcome, Admin! 👋</h2>
+
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <p>📦 Total Orders</p>
+
+                <h3>{{ order_count }}</h3>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>💰 Total Sales</p>
+
+                <h3>₹0</h3>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>🍕 Food Items</p>
+
+                <h3>{{ food_count }}</h3>
+
+            </div>
+
+
+            <div class="card">
+
+                <p>🛒 New Orders</p>
+
+                <h3>0</h3>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT ORDERS -->
+
+        <div class="section">
+
+            <h2>📦 Recent Orders</h2>
+
+            <p class="empty">
+                No orders available yet.
+            </p>
+
+        </div>
+
+
+        <!-- RESTAURANT MANAGEMENT -->
+
+        <div class="section">
+
+            <h2>🍽️ Restaurant Management</h2>
+
+            <p class="empty">
+                Manage all your restaurant food items here.
+            </p>
+
+            <a href="{{ url_for('admin_foods') }}"
+               class="manage-btn">
+
+                🍔 Manage Foods
+
+            </a>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="section">
+
+            <h2>⚡ Quick Actions</h2>
+
+            <a href="{{ url_for('admin_foods') }}"
+               class="manage-btn">
+
+                ➕ Add / Edit / Delete Food
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
